@@ -10,15 +10,17 @@ import { KanbanBoard } from './components/KanbanBoard';
 import { ComplianceGuide } from './components/ComplianceGuide';
 import { ComparisonMatrix } from './components/ComparisonMatrix';
 import { TeamChatNotes } from './components/TeamChatNotes';
-import { Sparkles, ArrowUpRight, Github, ExternalLink } from 'lucide-react';
+import { AiHelpAssistantModal } from './components/AiHelpAssistantModal';
+import { Sparkles, Bot } from 'lucide-react';
 
 export default function App() {
   const [activeRole, setActiveRole] = useState<FounderRole>('all');
   const [activeTab, setActiveTab] = useState<string>('overview');
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [isAiHelpOpen, setIsAiHelpOpen] = useState<boolean>(false);
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900 font-sans antialiased selection:bg-emerald-500 selection:text-white flex flex-col">
+    <div className="min-h-screen bg-slate-100 text-slate-900 font-sans antialiased selection:bg-emerald-500 selection:text-white flex flex-col relative">
       {/* Top Header Navigation */}
       <Navbar
         activeRole={activeRole}
@@ -27,6 +29,7 @@ export default function App() {
         onSelectTab={setActiveTab}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
+        onOpenAiHelp={() => setIsAiHelpOpen(true)}
       />
 
       {/* Search Query Filter Notice */}
@@ -94,6 +97,26 @@ export default function App() {
 
         {activeTab === 'comparison' && <ComparisonMatrix />}
       </main>
+
+      {/* Floating AI Support Assistant Button */}
+      <button
+        onClick={() => setIsAiHelpOpen(true)}
+        className="fixed bottom-5 right-5 z-40 px-4 py-3 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-2xl shadow-2xl border-2 border-purple-400 flex items-center space-x-2 transition-all hover:scale-105 group"
+      >
+        <span className="p-1 bg-purple-800 rounded-lg group-hover:rotate-12 transition-transform">
+          <Bot className="w-5 h-5 text-purple-200" />
+        </span>
+        <div className="text-left">
+          <p className="text-[10px] text-purple-200 uppercase tracking-widest font-bold leading-none">KI Hilfs-Tool</p>
+          <p className="text-xs font-extrabold text-white leading-tight">Frage stellen</p>
+        </div>
+      </button>
+
+      {/* AI Assistant Modal */}
+      <AiHelpAssistantModal
+        isOpen={isAiHelpOpen}
+        onClose={() => setIsAiHelpOpen(false)}
+      />
 
       {/* Bottom Warning / Status Bar (Professional Polish Theme Footer) */}
       <footer className="bg-slate-900 border-t-2 border-slate-800 text-white px-4 sm:px-8 py-4 mt-12">

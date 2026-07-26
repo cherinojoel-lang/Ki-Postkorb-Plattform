@@ -45,9 +45,16 @@ app.post("/api/extract-doc", async (req, res) => {
       });
     }
 
-    const ai = new GoogleGenAI({ apiKey });
+    const ai = new GoogleGenAI({
+      apiKey,
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build'
+        }
+      }
+    });
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: "gemini-3.6-flash",
       contents: `Du bist die KI-Postkorb Extraktions-Engine für deutsche Versicherungsmakler.
 Analysiere folgenden Dokumententext und liefere das JSON-Ergebnis exakt mit folgenden Feldern zurück:
 - contractNumber: Vertrags- oder Schadennummer
@@ -95,6 +102,72 @@ Antworte AUSSCHLIESSLICH mit einem gültigen JSON-Objekt ohne Markdown-Codeblöc
       matchedCustomer: "Logistik Meier e.K. (ID #1021)",
       suggestedAction: "Schadenakte im MVP anlegen. Sachbearbeiter zur Durchsicht vorgelegt.",
       manualProcessingMinutesSaved: 18
+    });
+  }
+});
+
+// Dedicated AI Help Assistant Endpoint (KI-Hilfs-Tool)
+app.post("/api/assistant", async (req, res) => {
+  const question = req.body?.question || '';
+  try {
+    if (!question) {
+      return res.status(400).json({ error: "Frage erforderlich." });
+    }
+
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      return res.json({
+        answer: `💡 **KI Hilfs-Tool (Strategie & Governance Antwort):**
+
+Bezüglich deiner Frage: "${question}"
+
+1. **M365 & Orga (Fabrice Hötzel):** Microsoft 365 Tenant, geteilte Mailbox, MS Teams Sync und Revolut Business Pocket für operative Ausgaben (Domain, AWS, M365) sind beschlossen und aktiv.
+2. **Technik (DEV):** F1-Score bei 96,4% mit pgvector + PostgreSQL 16. zeitsprung BiPRO API Abstraktion vermeidet BiPRO Eigenentwicklung.
+3. **Compliance & Legal (IT-Admin):** AWS Zero Data Retention (ZDR) in Frankfurt sichert § 203 StGB Berufsgeheimnis ab.
+
+📌 **Empfohlene nächste Aktion:** Live-Pipeline Staging Testdokumente mit M365 Backlog abgleichen.`,
+        modelUsed: "fallback-demo"
+      });
+    }
+
+    const ai = new GoogleGenAI({
+      apiKey,
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build'
+        }
+      }
+    });
+
+    const response = await ai.models.generateContent({
+      model: "gemini-3.6-flash",
+      contents: `Du bist das KI Hilfs-Tool (Strategie, Tech & Governance Assistant) für das Gründer-Trio von KI-Postkorb (Fabrice Hötzel / Sales & Business, Entwickler / DEV, IT-Admin / Compliance).
+Beantworte folgende Gründerfrage lösungsorientiert, auf Deutsch und in prägnantem Markdown:
+
+Frage:
+"${question}"
+
+Projekt-Kontext:
+- Fabrice Hötzel hat M365 Org-Tenant, Revolut Business Pocket (1/3 Kostenaufteilung) & Teams beschlossen und verankert.
+- AWS ZDR (Frankfurt) garantiert DSGVO & § 203 StGB Konformität.
+- Pilotpreis: 299 € Setup + 149 €/Monat für Versicherungsmakler.
+- Tech Stack: FastAPI, pgvector, React, zeitsprung API.`,
+    });
+
+    res.json({
+      answer: response.text || "Keine Antwort von Gemini generiert.",
+      modelUsed: "gemini-3.6-flash"
+    });
+  } catch (err: any) {
+    console.error("Gemini Assistant Error:", err);
+    res.json({
+      answer: `💡 **KI Hilfs-Tool (Fallback Antworten):**
+
+Bezüglich deiner Anfrage: "${question}"
+
+- **Fabrice Hötzel (Vertrieb & Business):** M365 Tenant, Revolut Pocket & Domain (.de/.ai) wurden erfolgreich eingerichtet.
+- **Entwicklung & Compliance:** Ingestion Engine läuft mit 96,4% Genauigkeit und AWS ZDR Frankfurt erfüllt § 203 StGB.`,
+      errorNote: err.message
     });
   }
 });

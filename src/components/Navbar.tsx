@@ -24,6 +24,7 @@ interface NavbarProps {
   onSelectTab: (tab: string) => void;
   searchQuery: string;
   onSearchChange: (q: string) => void;
+  onOpenAiHelp?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -32,7 +33,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   activeTab,
   onSelectTab,
   searchQuery,
-  onSearchChange
+  onSearchChange,
+  onOpenAiHelp
 }) => {
   const tabs = [
     { id: 'overview', label: 'Executive Strategy', icon: LayoutDashboard },
@@ -74,6 +76,17 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
+            {/* AI Help Assistant Button */}
+            {onOpenAiHelp && (
+              <button
+                onClick={onOpenAiHelp}
+                className="px-3.5 py-1.5 bg-purple-900/90 hover:bg-purple-800 border border-purple-600/80 text-purple-200 rounded-lg text-xs font-bold flex items-center space-x-1.5 shadow-md transition-all animate-pulse"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-purple-300" />
+                <span>KI Hilfs-Tool</span>
+              </button>
+            )}
+
             {/* Status Pill */}
             <div className="hidden xl:block text-right px-3.5 py-1.5 bg-slate-800/90 rounded border border-slate-700">
               <p className="text-[10px] text-slate-400 uppercase tracking-widest font-semibold">Aktueller Status</p>
@@ -119,6 +132,43 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </button>
                 );
               })}
+            </div>
+          </div>
+        </div>
+
+        {/* Live Founder Status Badges Bar (Chat-basierte Arbeitsstati) */}
+        <div className="mt-3 pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <div className="flex items-center space-x-1.5 text-slate-400 font-bold uppercase text-[10px] tracking-wider mr-1">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>Gründer Status (Chat Sync):</span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Fabrice Hötzel (Sales) Status Badge */}
+            <div className="flex items-center space-x-2 px-2.5 py-1 bg-slate-950 border border-amber-500/40 rounded-md">
+              <span className="font-bold text-slate-200">Fabrice Hötzel</span>
+              <span className="px-1.5 py-0.2 text-[9px] font-extrabold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40 rounded">
+                M365 & Orga
+              </span>
+              <span className="text-slate-400 text-[10px] hidden sm:inline">• Tenant & Revolut Pocket ready</span>
+            </div>
+
+            {/* Developer Status Badge */}
+            <div className="flex items-center space-x-2 px-2.5 py-1 bg-slate-950 border border-blue-500/40 rounded-md">
+              <span className="font-bold text-slate-200">Entwickler (DEV)</span>
+              <span className="px-1.5 py-0.2 text-[9px] font-extrabold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-500/40 rounded">
+                Entwicklung
+              </span>
+              <span className="text-slate-400 text-[10px] hidden sm:inline">• pgvector 96,4% Acc</span>
+            </div>
+
+            {/* IT-Admin & Compliance Status Badge */}
+            <div className="flex items-center space-x-2 px-2.5 py-1 bg-slate-950 border border-emerald-500/40 rounded-md">
+              <span className="font-bold text-slate-200">IT-Admin & Compliance</span>
+              <span className="px-1.5 py-0.2 text-[9px] font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 rounded">
+                Compliance
+              </span>
+              <span className="text-slate-400 text-[10px] hidden sm:inline">• AWS ZDR § 203 StGB</span>
             </div>
           </div>
         </div>

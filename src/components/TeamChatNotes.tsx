@@ -324,6 +324,8 @@ export const TeamChatNotes: React.FC<TeamChatNotesProps> = ({ activeRole }) => {
           border: 'border-blue-500',
           bg: 'bg-blue-50 dark:bg-blue-950/40',
           text: 'text-blue-700 dark:text-blue-300',
+          statusBadge: 'Entwicklung',
+          statusColor: 'bg-blue-500/20 text-blue-600 dark:text-blue-300 border-blue-500/40',
           icon: Code2
         };
       case 'admin':
@@ -333,15 +335,19 @@ export const TeamChatNotes: React.FC<TeamChatNotesProps> = ({ activeRole }) => {
           border: 'border-emerald-500',
           bg: 'bg-emerald-50 dark:bg-emerald-950/40',
           text: 'text-emerald-700 dark:text-emerald-300',
+          statusBadge: 'Compliance',
+          statusColor: 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border-emerald-500/40',
           icon: ShieldCheck
         };
       case 'sales':
         return {
-          name: 'Vertrieb & Business',
+          name: 'Fabrice Hötzel (Vertrieb)',
           badge: 'bg-amber-600 text-white',
           border: 'border-amber-500',
           bg: 'bg-amber-50 dark:bg-amber-950/40',
           text: 'text-amber-700 dark:text-amber-300',
+          statusBadge: 'M365 & Orga',
+          statusColor: 'bg-amber-500/20 text-amber-600 dark:text-amber-300 border-amber-500/40',
           icon: TrendingUp
         };
       case 'bot':
@@ -351,6 +357,8 @@ export const TeamChatNotes: React.FC<TeamChatNotesProps> = ({ activeRole }) => {
           border: 'border-purple-500',
           bg: 'bg-purple-50 dark:bg-purple-950/40',
           text: 'text-purple-700 dark:text-purple-300',
+          statusBadge: 'KI Bot',
+          statusColor: 'bg-purple-500/20 text-purple-600 dark:text-purple-300 border-purple-500/40',
           icon: Bot
         };
     }
@@ -808,10 +816,15 @@ export const TeamChatNotes: React.FC<TeamChatNotesProps> = ({ activeRole }) => {
                             <Icon className="w-3.5 h-3.5" />
                           </div>
                           <div>
-                            <span className="text-xs font-bold text-slate-900 dark:text-white">
-                              {msg.authorName}
-                            </span>
-                            <span className="ml-2 text-[10px] text-slate-400 font-mono">
+                            <div className="flex items-center space-x-1.5">
+                              <span className="text-xs font-bold text-slate-900 dark:text-white">
+                                {msg.authorName}
+                              </span>
+                              <span className={`px-1.5 py-0.2 text-[9px] font-extrabold uppercase tracking-wider border rounded ${meta.statusColor}`}>
+                                {meta.statusBadge}
+                              </span>
+                            </div>
+                            <span className="text-[10px] text-slate-400 font-mono">
                               {msg.timestamp}
                             </span>
                           </div>
