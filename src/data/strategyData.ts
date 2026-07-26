@@ -3,8 +3,8 @@ import { FounderRole, RoadmapPhase, KanbanCard, PipelineDocument, MultiplierNet,
 export const FOUNDER_ROLES = [
   {
     id: 'developer' as FounderRole,
-    name: 'Entwickler (Programmierer)',
-    title: 'Rolle 1: Backend, KI-Pipeline & Integrations',
+    name: 'Joel Cherino (DEV & AI Tech)',
+    title: 'Rolle 1: Backend, KI-Pipeline & Integrations (Joel Cherino)',
     color: 'bg-blue-600',
     badgeBg: 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300',
     borderColor: 'border-blue-500',
@@ -19,8 +19,8 @@ export const FOUNDER_ROLES = [
   },
   {
     id: 'admin' as FounderRole,
-    name: 'IT-Admin & Compliance',
-    title: 'Rolle 2: Cloud Infrastructure, Security & StGB Compliance',
+    name: 'Luca Tecce (IT-Admin & Compliance)',
+    title: 'Rolle 2: Cloud Infrastructure, Security & StGB Compliance (Luca Tecce)',
     color: 'bg-emerald-600',
     badgeBg: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300',
     borderColor: 'border-emerald-500',
@@ -35,17 +35,17 @@ export const FOUNDER_ROLES = [
   },
   {
     id: 'sales' as FounderRole,
-    name: 'Vertrieb & Business',
-    title: 'Rolle 3: Multiplikatoren, Pilot-Akquise & Unit Economics',
+    name: 'Fabrice Hötzel (Vertrieb & Business)',
+    title: 'Rolle 3: Multiplikatoren, Pilot-Akquise & Unit Economics (Fabrice Hötzel)',
     color: 'bg-amber-600',
     badgeBg: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
     borderColor: 'border-amber-500',
     avatarIcon: 'TrendingUp',
-    focusArea: '5-10 Pilot-Maklerbüros, Referenz-Cases, Rahmenverträge mit Maklerpools (VEMA, Fonds Finanz), SaaS Pricing & Setup-Gebühren.',
+    focusArea: 'M365 Tenant & Revolut Pocket Setup, 5-10 Pilot-Maklerbüros, Referenz-Cases, Rahmenverträge mit Maklerpools (VEMA, Fonds Finanz), SaaS Pricing.',
     topPriority7Days: [
+      'Microsoft 365 Tenant, geteilte E-Mails & Revolut Business Pocket finalisieren',
       '5-10 Pilot-Maklerbüros für Phase 1 mit echten Test-Postfächern gewinnen',
       'Reale anonymisierte Beispieldokumente zur Prompt-Kalibrierung einsammeln',
-      'Erste Schema-Entwürfe für Vorfallsarten per ChatGPT/Claude vordefinieren',
       'Setup-Gebühren-Modell & Onboarding-Pitch für Pilotphase ausarbeiten'
     ]
   }

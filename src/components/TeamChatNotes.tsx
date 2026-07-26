@@ -73,7 +73,7 @@ const INITIAL_CHAT_MESSAGES: ChatMessage[] = [
   {
     id: 'msg-0a',
     authorRole: 'sales',
-    authorName: 'Vertrieb & Business',
+    authorName: 'Fabrice Hötzel',
     content: 'Was mir noch einfällt: Namen bestimmen Domain! Direkt Microsoft 365 zusammen aufsetzen? Dann haben wir ToDos etc. alles geteilt, können geteilte Mail nutzen etc.',
     timestamp: 'Heute 10:48',
     channel: '#Beschlüsse',
@@ -85,7 +85,7 @@ const INITIAL_CHAT_MESSAGES: ChatMessage[] = [
   {
     id: 'msg-0b',
     authorRole: 'admin',
-    authorName: 'IT-Admin & Compliance',
+    authorName: 'Luca Tecce',
     content: 'Geteiltes Revolut Pocket womit sowas bezahlt wird. Jeder zahlt seinen Anteil rein, wenn sowas gebraucht wird (M365, Domain, AWS Credits).',
     timestamp: 'Heute 10:50',
     channel: '#Beschlüsse',
@@ -97,7 +97,7 @@ const INITIAL_CHAT_MESSAGES: ChatMessage[] = [
   {
     id: 'msg-0c',
     authorRole: 'sales',
-    authorName: 'Vertrieb & Business',
+    authorName: 'Fabrice Hötzel',
     content: 'Lass das gerne in Microsoft Teams machen. Das ist im M365 Paket drin und funktioniert gut. Sollten aber direkt einen eigenen Tenant eröffnen.',
     timestamp: 'Heute 10:52',
     channel: '#Beschlüsse',
@@ -106,9 +106,21 @@ const INITIAL_CHAT_MESSAGES: ChatMessage[] = [
     mentionedRoles: ['admin', 'developer']
   },
   {
+    id: 'msg-0d',
+    authorRole: 'admin',
+    authorName: 'Luca Tecce',
+    content: 'Ja fehlt nur nen Namen wo die Domain frei ist, dann kann Fabrice tenant machen und dann mit dem ersten Zugang kaufen wir die Domain über info@. Und von da an weiter',
+    timestamp: 'Heute 20:25',
+    channel: '#Beschlüsse',
+    isDecision: true,
+    isPinned: true,
+    reactions: { '🌐': 3, '🚀': 3, '✅': 3 },
+    mentionedRoles: ['sales', 'developer']
+  },
+  {
     id: 'msg-1',
     authorRole: 'developer',
-    authorName: 'Entwickler (DEV)',
+    authorName: 'Joel Cherino (DEV)',
     content: 'Habe pgvector für das Kunden-Fuzzy-Matching auf PostgreSQL 16 getestet. Match-Genauigkeit liegt bei 96,4% für Beitragsrechnungen & Schadensmeldungen! 🚀',
     timestamp: 'Heute 09:15',
     channel: '#Architektur',
@@ -190,17 +202,17 @@ const INITIAL_STRATEGIC_NOTES: StrategicNote[] = [
   },
   {
     id: 'note-domain',
-    title: 'Markenname bestimmt Hauptdomain (.de / .ai)',
-    category: 'Vertrieb',
-    authorRole: 'sales',
-    authorName: 'Vertrieb & Business',
+    title: 'Markenname bestimmt Domain & M365 Setup (Luca Tecce Direktive)',
+    category: 'Governance',
+    authorRole: 'admin',
+    authorName: 'Luca Tecce (IT-Admin & Compliance)',
     date: '26.07.2026',
-    content: 'Sobald der endgültige Markenname verabschiedet ist, wird direkt die passende Hauptdomain (.de & .ai) gesichert und als primäre Mail-Domain im Microsoft 365 Tenant eingebunden.',
-    priority: 'Hoch',
+    content: 'Ablauf gemäß Beschluss von Luca Tecce: 1) Freien Markennamen per Voting auswählen (z.B. PostboxAI vs. MailMind). 2) Fabrice Hötzel erstellt den Microsoft 365 Tenant. 3) Mit dem ersten Admin-Zugang kaufen wir direkt die Hauptdomain (.de/.ai) über info@neuedomain.ai. 4) Domain als primäre E-Mail im Tenant verknüpfen.',
+    priority: 'Kritisch',
     status: 'Beschlossen',
-    phase: 'Phase 1',
+    phase: 'Phase 1 (Woche 1)',
     approvals: { developer: true, admin: true, sales: true },
-    impact: 'Professioneller Außenauftritt für Makler-Pilotkunden und klare E-Mail-Identitäten.'
+    impact: 'Rechtssicheres Setup, saubere Mandantentrennung & direkte Verknüpfung von M365 Mailboxen mit der Hauptdomain.'
   },
   {
     id: 'note-1',
@@ -319,7 +331,7 @@ export const TeamChatNotes: React.FC<TeamChatNotesProps> = ({ activeRole }) => {
     switch (role) {
       case 'developer':
         return {
-          name: 'Entwickler (DEV)',
+          name: 'Joel Cherino (DEV)',
           badge: 'bg-blue-600 text-white',
           border: 'border-blue-500',
           bg: 'bg-blue-50 dark:bg-blue-950/40',
@@ -330,7 +342,7 @@ export const TeamChatNotes: React.FC<TeamChatNotesProps> = ({ activeRole }) => {
         };
       case 'admin':
         return {
-          name: 'IT / OPS & Compliance',
+          name: 'Luca Tecce (Compliance & IT)',
           badge: 'bg-emerald-600 text-white',
           border: 'border-emerald-500',
           bg: 'bg-emerald-50 dark:bg-emerald-950/40',
@@ -341,7 +353,7 @@ export const TeamChatNotes: React.FC<TeamChatNotesProps> = ({ activeRole }) => {
         };
       case 'sales':
         return {
-          name: 'Fabrice Hötzel (Vertrieb)',
+          name: 'Fabrice Hötzel (Vertrieb & Business)',
           badge: 'bg-amber-600 text-white',
           border: 'border-amber-500',
           bg: 'bg-amber-50 dark:bg-amber-950/40',

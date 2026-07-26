@@ -140,17 +140,17 @@ export const ExecutiveOverview: React.FC<ExecutiveOverviewProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {FOUNDER_ROLES.map((role) => {
             let roleBadge = "bg-blue-100 text-blue-800";
-            let roleTitle = "Programmierer (DEV)";
-            let desc = "FastAPI, pgvector, AWS Bedrock. Fokus: 90% F1-Score Klassifizierung.";
+            let roleTitle = "Joel Cherino (DEV & AI Tech)";
+            let desc = "FastAPI, pgvector, AWS Bedrock. Fokus: 96,4% F1-Accuracy Klassifizierung & Ingestion Engine.";
             if (role.id === 'admin') {
               roleBadge = "bg-emerald-100 text-emerald-800";
-              roleTitle = "Admin / Ops (IT)";
-              desc = "Compliance Härtung, AWS Zero Data Retention, BiPRO-Aggregatoren (zeitsprung).";
+              roleTitle = "Luca Tecce (IT-Admin & Compliance)";
+              desc = "Compliance Härtung, AWS Zero Data Retention (§ 203 StGB), Append-Only Audit Log.";
             }
             if (role.id === 'sales') {
               roleBadge = "bg-orange-100 text-orange-800";
-              roleTitle = "Vertrieb / Multiplikator (SALES)";
-              desc = "Fokus: Maklerpools (VEMA, Fonds Finanz). Aufbau von Case Studies statt Kaltakquise.";
+              roleTitle = "Fabrice Hötzel (Vertrieb & Product)";
+              desc = "M365 Tenant, Revolut Pocket, Maklerpools (VEMA, Fonds Finanz) & Pilot-Onboarding.";
             }
 
             return (

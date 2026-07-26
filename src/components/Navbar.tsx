@@ -155,16 +155,16 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* Developer Status Badge */}
             <div className="flex items-center space-x-2 px-2.5 py-1 bg-slate-950 border border-blue-500/40 rounded-md">
-              <span className="font-bold text-slate-200">Entwickler (DEV)</span>
+              <span className="font-bold text-slate-200">Joel Cherino</span>
               <span className="px-1.5 py-0.2 text-[9px] font-extrabold uppercase tracking-wider bg-blue-500/20 text-blue-300 border border-blue-500/40 rounded">
-                Entwicklung
+                DEV & AI
               </span>
               <span className="text-slate-400 text-[10px] hidden sm:inline">• pgvector 96,4% Acc</span>
             </div>
 
             {/* IT-Admin & Compliance Status Badge */}
             <div className="flex items-center space-x-2 px-2.5 py-1 bg-slate-950 border border-emerald-500/40 rounded-md">
-              <span className="font-bold text-slate-200">IT-Admin & Compliance</span>
+              <span className="font-bold text-slate-200">Luca Tecce</span>
               <span className="px-1.5 py-0.2 text-[9px] font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 rounded">
                 Compliance
               </span>

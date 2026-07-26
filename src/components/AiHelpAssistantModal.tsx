@@ -31,8 +31,8 @@ export const AiHelpAssistantModal: React.FC<AiHelpAssistantModalProps> = ({ isOp
 
 Ich kenne euer komplettes Startup-Gerüst & Beschlüsse:
 - **Fabrice Hötzel (Vertrieb & Business):** M365 Org-Tenant, Revolut Business Pocket (1/3 Kostenaufteilung) & Teams Integration.
-- **Entwickler (DEV):** PostgreSQL 16 + pgvector Ingestion Engine (96,4% F1-Acc) & zeitsprung REST-API.
-- **IT-Admin & Compliance:** AWS Zero Data Retention (Frankfurt) für Berufsgeheimnisträger (§ 203 StGB).
+- **Joel Cherino (DEV & AI Tech):** PostgreSQL 16 + pgvector Ingestion Engine (96,4% F1-Acc) & zeitsprung REST-API.
+- **Luca Tecce (IT-Admin & Compliance):** AWS Zero Data Retention (Frankfurt) für Berufsgeheimnisträger (§ 203 StGB).
 
 Wie kann ich euch bei strategischen, technischen oder rechtlichen Fragen weiterhelfen?`,
       time: 'Online',
@@ -141,13 +141,13 @@ Wie kann ich euch bei strategischen, technischen oder rechtlichen Fragen weiterh
 
           <div className="flex items-center space-x-1.5 text-blue-400 bg-blue-950/40 border border-blue-800/50 px-2.5 py-1 rounded-md">
             <Code2 className="w-3.5 h-3.5" />
-            <span className="font-bold">DEV:</span>
+            <span className="font-bold">Joel Cherino:</span>
             <span className="text-blue-200">pgvector 96.4% Acc</span>
           </div>
 
           <div className="flex items-center space-x-1.5 text-emerald-400 bg-emerald-950/40 border border-emerald-800/50 px-2.5 py-1 rounded-md">
             <ShieldCheck className="w-3.5 h-3.5" />
-            <span className="font-bold">IT-Admin:</span>
+            <span className="font-bold">Luca Tecce:</span>
             <span className="text-emerald-200">AWS ZDR § 203 StGB</span>
           </div>
         </div>

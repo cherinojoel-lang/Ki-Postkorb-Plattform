@@ -141,7 +141,11 @@ Bezüglich deiner Frage: "${question}"
 
     const response = await ai.models.generateContent({
       model: "gemini-3.6-flash",
-      contents: `Du bist das KI Hilfs-Tool (Strategie, Tech & Governance Assistant) für das Gründer-Trio von KI-Postkorb (Fabrice Hötzel / Sales & Business, Entwickler / DEV, IT-Admin / Compliance).
+      contents: `Du bist das KI Hilfs-Tool (Strategie, Tech & Governance Assistant) für das Gründer-Trio von KI-Postkorb:
+- Fabrice Hötzel (Vertrieb, Business & Product)
+- Luca Tecce (IT-Admin, Cloud & Compliance)
+- Joel Cherino (Entwickler, Backend & AI Tech)
+
 Beantworte folgende Gründerfrage lösungsorientiert, auf Deutsch und in prägnantem Markdown:
 
 Frage:
@@ -149,9 +153,9 @@ Frage:
 
 Projekt-Kontext:
 - Fabrice Hötzel hat M365 Org-Tenant, Revolut Business Pocket (1/3 Kostenaufteilung) & Teams beschlossen und verankert.
-- AWS ZDR (Frankfurt) garantiert DSGVO & § 203 StGB Konformität.
-- Pilotpreis: 299 € Setup + 149 €/Monat für Versicherungsmakler.
-- Tech Stack: FastAPI, pgvector, React, zeitsprung API.`,
+- Luca Tecce verantwortet AWS ZDR (Frankfurt eu-central-1) für DSGVO & § 203 StGB Konformität sowie das Append-Only Audit Log.
+- Joel Cherino leitet die Ingestion Pipeline (FastAPI, pgvector, 96,4% Accuracy, zeitsprung API Integration).
+- Pilotpreis: 299 € Setup + 149 €/Monat für Versicherungsmakler (VEMA Pilot-Wedge).`,
     });
 
     res.json({
