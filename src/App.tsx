@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
-import { FounderRole } from './types';
+import React, { useState, useEffect } from 'react';
+import { FounderRole, RoadmapPhase } from './types';
+import { ROADMAP_PHASES } from './data/strategyData';
+import { db, doc, onSnapshot, setDoc } from './lib/firebase';
 import { Navbar } from './components/Navbar';
 import { ExecutiveOverview } from './components/ExecutiveOverview';
 import { RoleCockpit } from './components/RoleCockpit';
@@ -19,6 +21,47 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [isAiHelpOpen, setIsAiHelpOpen] = useState<boolean>(false);
 
+  // Roadmap phases state with LocalStorage and Firestore real-time sync
+  const [phases, setPhases] = useState<RoadmapPhase[]>(() => {
+    const saved = localStorage.getItem('ki_postkorb_roadmap_phases');
+    return saved ? JSON.parse(saved) : ROADMAP_PHASES;
+  });
+
+  useEffect(() => {
+    localStorage.setItem('ki_postkorb_roadmap_phases', JSON.stringify(phases));
+  }, [phases]);
+
+  useEffect(() => {
+    const unsub = onSnapshot(doc(db, 'tasks', 'roadmap_phases'), (snapshot) => {
+      if (snapshot.exists()) {
+        const data = snapshot.data();
+        if (data && Array.isArray(data.phases)) {
+          setPhases(data.phases);
+        }
+      }
+    }, (err) => console.warn('Firestore roadmap snapshot error:', err));
+
+    return () => unsub();
+  }, []);
+
+  const handleToggleCriterion = (phaseId: number, criterionId: string) => {
+    setPhases(prev => {
+      const next = prev.map(p => {
+        if (p.id !== phaseId) return p;
+        return {
+          ...p,
+          gateCriteria: p.gateCriteria.map(c =>
+            c.id === criterionId ? { ...c, completed: !c.completed } : c
+          )
+        };
+      });
+      setDoc(doc(db, 'tasks', 'roadmap_phases'), { phases: next }).catch(err =>
+        console.warn('Firestore setDoc roadmap error:', err)
+      );
+      return next;
+    });
+  };
+
   return (
     <div className="min-h-screen bg-slate-100 text-slate-900 font-sans antialiased selection:bg-emerald-500 selection:text-white flex flex-col relative">
       {/* Top Header Navigation */}
@@ -30,6 +73,7 @@ export default function App() {
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         onOpenAiHelp={() => setIsAiHelpOpen(true)}
+        phases={phases}
       />
 
       {/* Search Query Filter Notice */}
@@ -85,7 +129,13 @@ export default function App() {
 
         {activeTab === 'pipeline' && <PipelineSimulator />}
 
-        {activeTab === 'roadmap' && <RoadmapTracker activeRole={activeRole} />}
+        {activeTab === 'roadmap' && (
+          <RoadmapTracker
+            activeRole={activeRole}
+            phases={phases}
+            onToggleCriterion={handleToggleCriterion}
+          />
+        )}
 
         {activeTab === 'economics' && <UnitEconomicsCalc />}
 

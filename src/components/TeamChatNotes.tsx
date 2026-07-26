@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { FounderRole } from '../types';
 import { FOUNDER_ROLES } from '../data/strategyData';
+import { db, doc, collection, onSnapshot, setDoc } from '../lib/firebase';
 import {
   MessagesSquare,
   MessageSquare,
@@ -317,7 +318,7 @@ export const TeamChatNotes: React.FC<TeamChatNotesProps> = ({ activeRole }) => {
   // Notes Filter State
   const [noteCategoryFilter, setNoteCategoryFilter] = useState<string>('all');
 
-  // Save to LocalStorage
+  // Real-time Sync with Firebase Firestore & LocalStorage
   useEffect(() => {
     localStorage.setItem('ki_postkorb_chat_messages', JSON.stringify(messages));
   }, [messages]);
@@ -325,6 +326,27 @@ export const TeamChatNotes: React.FC<TeamChatNotesProps> = ({ activeRole }) => {
   useEffect(() => {
     localStorage.setItem('ki_postkorb_strategic_notes', JSON.stringify(notes));
   }, [notes]);
+
+  useEffect(() => {
+    const unsubChats = onSnapshot(collection(db, 'chats'), (snapshot) => {
+      if (!snapshot.empty) {
+        const loaded: ChatMessage[] = snapshot.docs.map(d => ({ id: d.id, ...d.data() } as ChatMessage));
+        setMessages(loaded);
+      }
+    }, (err) => console.warn('Firestore chats snapshot error:', err));
+
+    const unsubNotes = onSnapshot(collection(db, 'notes'), (snapshot) => {
+      if (!snapshot.empty) {
+        const loaded: StrategicNote[] = snapshot.docs.map(d => ({ id: d.id, ...d.data() } as StrategicNote));
+        setNotes(loaded);
+      }
+    }, (err) => console.warn('Firestore notes snapshot error:', err));
+
+    return () => {
+      unsubChats();
+      unsubNotes();
+    };
+  }, []);
 
   // Founder Config Mapping
   const getFounderMeta = (role: 'developer' | 'admin' | 'sales' | 'bot') => {
@@ -393,6 +415,7 @@ export const TeamChatNotes: React.FC<TeamChatNotesProps> = ({ activeRole }) => {
     };
 
     setMessages(prev => [...prev, newMsg]);
+    setDoc(doc(db, 'chats', newMsg.id), newMsg).catch(err => console.warn('Firestore setDoc chat error:', err));
 
     // If marked as decision, auto create a strategic note entry as well!
     if (isDecisionToggle) {
@@ -415,6 +438,7 @@ export const TeamChatNotes: React.FC<TeamChatNotesProps> = ({ activeRole }) => {
         impact: 'Protokollierter Chat-Beschluss im Team.'
       };
       setNotes(prev => [newNote, ...prev]);
+      setDoc(doc(db, 'notes', newNote.id), newNote).catch(err => console.warn('Firestore setDoc note error:', err));
     }
 
     setInputMessage('');
@@ -485,6 +509,7 @@ export const TeamChatNotes: React.FC<TeamChatNotesProps> = ({ activeRole }) => {
     };
 
     setNotes(prev => [newNote, ...prev]);
+    setDoc(doc(db, 'notes', newNote.id), newNote).catch(err => console.warn('Firestore setDoc new note error:', err));
     setShowNoteModal(false);
     setNewNoteTitle('');
     setNewNoteContent('');

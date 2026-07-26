@@ -17,11 +17,19 @@ import {
 
 interface RoadmapTrackerProps {
   activeRole: FounderRole;
+  phases?: RoadmapPhase[];
+  onToggleCriterion?: (phaseId: number, criterionId: string) => void;
 }
 
-export const RoadmapTracker: React.FC<RoadmapTrackerProps> = ({ activeRole }) => {
-  const [phases, setPhases] = useState<RoadmapPhase[]>(ROADMAP_PHASES);
+export const RoadmapTracker: React.FC<RoadmapTrackerProps> = ({
+  activeRole,
+  phases: propPhases,
+  onToggleCriterion: propToggleCriterion
+}) => {
+  const [localPhases, setLocalPhases] = useState<RoadmapPhase[]>(ROADMAP_PHASES);
   const [selectedPhaseId, setSelectedPhaseId] = useState<number>(1);
+
+  const phases = propPhases || localPhases;
 
   // Macro-F1 Score Live Simulator Widget for Gate Beta
   const [precision, setPrecision] = useState<number>(0.92);
@@ -29,17 +37,21 @@ export const RoadmapTracker: React.FC<RoadmapTrackerProps> = ({ activeRole }) =>
   const calculatedF1 = ((2 * precision * recall) / (precision + recall)).toFixed(3);
 
   const toggleCriterion = (phaseId: number, criterionId: string) => {
-    setPhases(prev =>
-      prev.map(p => {
-        if (p.id !== phaseId) return p;
-        return {
-          ...p,
-          gateCriteria: p.gateCriteria.map(c =>
-            c.id === criterionId ? { ...c, completed: !c.completed } : c
-          )
-        };
-      })
-    );
+    if (propToggleCriterion) {
+      propToggleCriterion(phaseId, criterionId);
+    } else {
+      setLocalPhases(prev =>
+        prev.map(p => {
+          if (p.id !== phaseId) return p;
+          return {
+            ...p,
+            gateCriteria: p.gateCriteria.map(c =>
+              c.id === criterionId ? { ...c, completed: !c.completed } : c
+            )
+          };
+        })
+      );
+    }
   };
 
   const currentPhase = phases.find(p => p.id === selectedPhaseId) || phases[0];

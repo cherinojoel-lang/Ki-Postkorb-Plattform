@@ -1,5 +1,5 @@
 import React from 'react';
-import { FounderRole } from '../types';
+import { FounderRole, RoadmapPhase } from '../types';
 import { FOUNDER_ROLES } from '../data/strategyData';
 import {
   Code2,
@@ -14,7 +14,8 @@ import {
   FileText,
   Scale,
   Sparkles,
-  MessagesSquare
+  MessagesSquare,
+  CheckCircle2
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -25,6 +26,7 @@ interface NavbarProps {
   searchQuery: string;
   onSearchChange: (q: string) => void;
   onOpenAiHelp?: () => void;
+  phases?: RoadmapPhase[];
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -34,8 +36,15 @@ export const Navbar: React.FC<NavbarProps> = ({
   onSelectTab,
   searchQuery,
   onSearchChange,
-  onOpenAiHelp
+  onOpenAiHelp,
+  phases = []
 }) => {
+  // Calculate 12-Wochen Roadmap Progress (Phases 1 & 2 represent weeks 1–12 / core execution horizon)
+  const phase1And2Criteria = phases.filter(p => p.id <= 2).flatMap(p => p.gateCriteria);
+  const completed12WCount = phase1And2Criteria.filter(c => c.completed).length;
+  const total12WCount = phase1And2Criteria.length;
+  const percent12W = total12WCount > 0 ? Math.round((completed12WCount / total12WCount) * 100) : 0;
+
   const tabs = [
     { id: 'overview', label: 'Executive Strategy', icon: LayoutDashboard },
     { id: 'roadmap', label: '90-Tage Roadmap & Gates', icon: Milestone },
@@ -86,6 +95,38 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span>KI Hilfs-Tool</span>
               </button>
             )}
+
+            {/* Dynamic Wochen-Fortschritts-Widget (12-Wochen Roadmap Progress) */}
+            <button
+              onClick={() => onSelectTab('roadmap')}
+              title="Klicken, um die 12-Wochen Roadmap zu öffnen"
+              className="group flex items-center space-x-2.5 px-3 py-1.5 bg-slate-800/90 hover:bg-slate-800 border border-emerald-500/40 hover:border-emerald-400/80 rounded-lg shadow-sm transition-all text-left"
+            >
+              <div className="p-1.5 bg-emerald-950/80 rounded border border-emerald-800/80 text-emerald-400 group-hover:scale-105 transition-transform">
+                <Milestone className="w-4 h-4 text-emerald-400" />
+              </div>
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] text-slate-300 uppercase tracking-wider font-extrabold">
+                    12-Wochen Fortschritt
+                  </span>
+                  <span className="text-[10px] font-black text-emerald-400 bg-emerald-950/90 px-1.5 py-0.2 rounded border border-emerald-800">
+                    {percent12W}%
+                  </span>
+                </div>
+                {/* Progress Bar Track */}
+                <div className="w-28 sm:w-36 bg-slate-950 h-1.5 rounded-full overflow-hidden border border-slate-700/80 my-1">
+                  <div
+                    className="bg-gradient-to-r from-emerald-500 to-teal-400 h-full rounded-full transition-all duration-500 shadow-sm"
+                    style={{ width: `${percent12W}%` }}
+                  />
+                </div>
+                <div className="flex items-center justify-between text-[9px] text-slate-400">
+                  <span className="font-medium text-slate-300">{completed12WCount} / {total12WCount} Gates erfüllt</span>
+                  <span className="text-emerald-400 font-bold group-hover:underline">Details &rarr;</span>
+                </div>
+              </div>
+            </button>
 
             {/* Status Pill */}
             <div className="hidden xl:block text-right px-3.5 py-1.5 bg-slate-800/90 rounded border border-slate-700">

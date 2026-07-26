@@ -1,0 +1,36 @@
+{
+  "entities": {
+    "tasks": {
+      "title": "Tasks",
+      "description": "Tasks matrix completion state and execution plan",
+      "type": "object",
+      "properties": {
+        "taskId": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["taskId", "completed"]
+    },
+    "chats": {
+      "title": "Chats",
+      "description": "Founder decision log messages",
+      "type": "object",
+      "properties": {
+        "sender": { "type": "string" },
+        "msg": { "type": "string" },
+        "time": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["sender", "msg", "time"]
+    },
+    "notes": {
+      "title": "Notes",
+      "description": "Shared strategic workspace notes",
+      "type": "object",
+      "properties": {
+        "content": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      }
+    }
+  }
+}
