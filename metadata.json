@@ -1,0 +1,8 @@
+{
+  "name": "Remix: KI-Postkorb Strategie \u0026 Team-Dashboard",
+  "description": "Interaktive Umsetzungsstrategie \u0026 Dashboard für ein 3-köpfiges Gründerteam zur Skalierung der KI-Postkorb-Plattform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
